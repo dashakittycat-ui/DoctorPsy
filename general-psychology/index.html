@@ -19,6 +19,7 @@
             --radius: 12px;
         }
 
+       <script src="../assets/progress.js"></script>
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             background-color: var(--bg);
@@ -1459,68 +1460,10 @@
         }
     ];
 
-    let currentQuestions = [];
-    let currentQuestionIndex = 0;
-    let score = 0;
-    let isAnswered = false;
+const MODULE_SLUG = 'general-psychology'; // для неврології змініть на 'neurology'
 
-    // Алгоритм випадкового перемішування Фішера-Єйтса
-    function shuffle(array) {
-        for (let i = array.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [array[i], array[j]] = [array[j], array[i]];
-        }
-        return array;
-    }
+    // ... ваш код shuffle() та startQuiz() без змін ...
 
-    // Запуск та скидання тестування
-    function startQuiz() {
-        // Клонування бази даних тестів для збереження початкової структури
-        currentQuestions = JSON.parse(JSON.stringify(database));
-        
-        // Перемішування запитань
-        shuffle(currentQuestions);
-        
-        // Обов'язкове перемішування варіантів відповідей для кожного завдання
-        currentQuestions.forEach(item => {
-            shuffle(item.a);
-        });
-
-        currentQuestionIndex = 0;
-        score = 0;
-        
-        document.getElementById("quiz-screen").style.display = "block";
-        document.getElementById("result-screen").style.display = "none";
-        
-        showQuestion();
-    }
-
-    // Відображення поточного тестового завдання
-    function showQuestion() {
-        isAnswered = false;
-        document.getElementById("next-button").style.display = "none";
-        document.getElementById("explanation-block").style.display = "none";
-        
-        const currentData = currentQuestions[currentQuestionIndex];
-        
-        // Оновлення лічильника та тексту запитання
-        document.getElementById("progress-text").innerText = `Завдання ${currentQuestionIndex + 1} з ${currentQuestions.length}`;
-        document.getElementById("question-text").innerText = currentData.q;
-        
-        // Генерація кнопок варіантів відповідей
-        const optionsBlock = document.getElementById("options-block");
-        optionsBlock.innerHTML = "";
-        
-        currentData.a.forEach((opt) => {
-            const button = document.createElement("button");
-            button.className = "option-btn";
-            button.innerText = opt.t;
-            button.onclick = () => selectOption(button, opt.c);
-            optionsBlock.appendChild(button);
-        });
-    }
-
-    // Опрацювання кліку на варіант відповіді
     function selectOption(selectedButton, isCorrect) {
         if (isAnswered) return;
         isAnswered = true;
@@ -1532,46 +1475,48 @@
         
         let correctText = "";
         
-        // Підсвічування кнопок кольором
         currentData.a.forEach((opt, idx) => {
             if (opt.c) {
                 buttons[idx].classList.add("correct");
-                correctText = opt.t; // Запам'ятовуємо правильний варіант для пояснення
+                correctText = opt.t;
             }
         });
         
         if (isCorrect) {
             score++;
+            // ЗБЕРІГАЄМО ПРАВИЛЬНО РОЗВ'ЯЗАНЕ ЗАПИТАННЯ (1 раз на весь тренажер)
+            const taskId = currentData.id ?? currentData.q;
+            window.DoctorPsyProgress?.markSolved(MODULE_SLUG, taskId);
+
             document.getElementById("explanation-text").innerHTML = `<b>Правильно!</b> Ви обрали вірну наукову відповідь: "<i>${correctText}</i>". Цей варіант повністю відповідає логіці та критеріям офіційної бази КРОК з психології.`;
         } else {
             selectedButton.classList.add("wrong");
             document.getElementById("explanation-text").innerHTML = `<b>Помилка!</b> Обрана відповідь є невірною. Відповідно до матеріалів КРОК, правильною відповіддю на це питання є: "<b>${correctText}</b>".`;
         }
         
-        // Відображення блоку обґрунтування та кнопки переходу
         document.getElementById("explanation-block").style.display = "block";
         document.getElementById("next-button").style.display = "inline-block";
     }
 
-    // Перехід до наступного запитання
-    function nextQuestion() {
-        currentQuestionIndex++;
-        if (currentQuestionIndex < currentQuestions.length) {
-            showQuestion();
-        } else {
-            showResults();
-        }
-    }
-
-    // Екран фінальних результатів
     function showResults() {
         document.getElementById("quiz-screen").style.display = "none";
         document.getElementById("result-screen").style.display = "block";
         
         const percentage = Math.round((score / currentQuestions.length) * 100);
         document.getElementById("score-text").innerText = `${score} / ${currentQuestions.length} (${percentage}%)`;
+
+        // ЗБЕРІГАЄМО ІСТОРІЮ СПРОБ У localStorage
+        if (window.DoctorPsyProgress) {
+            const state = window.DoctorPsyProgress.load(MODULE_SLUG);
+            state.exams.push({
+                date: new Date().toISOString(),
+                score,
+                total: currentQuestions.length,
+                percentage
+            });
+            window.DoctorPsyProgress.save(MODULE_SLUG, state);
+        }
         
-        // Розрахунок критерію успішності відповідно до регламенту КРОК (поріг складання)
         let comment = "";
         if (percentage >= 60.5) {
             comment = "Чудово! Ви успішно подолали офіційний поріг тестування КРОК. Матеріал загальної психології засвоєно на високому рівні!";
@@ -1580,14 +1525,6 @@
         }
         document.getElementById("result-comment").innerText = comment;
     }
-
-    function restartQuiz() {
-        startQuiz();
-    }
-
-    // Автоматична ініціалізація під час завантаження
-    window.onload = startQuiz;
-</script>
 
 </body>
 </html>
