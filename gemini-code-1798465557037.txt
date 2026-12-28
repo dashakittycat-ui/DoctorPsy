@@ -1,0 +1,22 @@
+student-portal/
+├── index.html                        # Головна сторінка-хаб (каталог дисциплін, пошук, загальний прогрес)
+├── assets/
+│   ├── progress.js                   # Спільний модуль localStorage + експорт/імпорт JSON
+│   └── portal-config.json            # Опис розділів (назва,slug, статус: готово / в розробці)
+├── useful-materials/
+│   ├── index.html                    # Сторінка «Корисні матеріали» (заготовка під наповнення)
+│   └── data/
+│       └── materials.json            # Майбутній список посилань, конспектів, методичок і PDF
+├── neurology/
+│   └── index.html                    # Неврологія та ПМК (задачі, білети, теорія)
+├── exp-psychology/
+│   └── index.html                    # Експериментальна психологія
+├── general-psychology/
+│   └── index.html                    # Загальна психологія
+├── social-psychology/
+│   └── index.html                    # Соціальна психологія
+├── psychosomatics-chronic-pain/
+│   └── index.html                    # Психосоматика хронічного болю
+├── forensic-medicine-law/
+│   └── index.html                    # Судова медицина і право
+└── README.md
