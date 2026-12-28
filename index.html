@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DoctorPsy — Студентський портал</title>
+  <style>
+    :root {
+      --bg: #f4f7f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --primary-hover: #0d9488;
+      --primary-soft: #f0fdfa;
+      --border: #e2e8f0;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #2dd4bf;
+        --primary-hover: #5eead4;
+        --primary-soft: rgba(45, 212, 191, 0.12);
+        --border: #334155;
+        --shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .brand {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 560px;
+      margin: 0 auto 20px;
+    }
+
+    .search-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    #searchInput:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    main {
+      width: 100%;
+      max-width: 1040px;
+      margin: 32px auto;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 20px;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">DoctorPsy</div>
+    <p class="tagline">Місце, де кожен майбутній фахівець може чомусь навчитись</p>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Пошук дисципліни або розділу..." aria-label="Пошук дисципліни" />
+    </div>
+  </header>
+
+  <main>
+    <h2 class="section-title">Дисципліни та матеріали</h2>
+    <div class="grid" id="cardsGrid">
+      <a class="card" href="./neurology/" data-search="неврологія пмк задачі білети теорія neurology">
+        <div class="card-header">
+          <span class="card-title">Неврологія та ПМК</span>
+          <span class="badge">Тренажер</span>
+        </div>
+        <p class="card-desc">Клінічні задачі, теорія ПМК, симулятор екзаменаційних білетів.</p>
+      </a>
+
+      <a class="card" href="./exp-psychology/" data-search="експериментальна психологія exp psychology">
+        <div class="card-header">
+          <span class="card-title">Експериментальна психологія</span>
+          <span class="badge">Розділ</span>
+        </div>
+        <p class="card-desc">Матеріали, методики та завдання з експериментальної психології.</p>
+      </a>
+
+      <a class="card" href="./general-psychology/" data-search="загальна психологія general psychology">
+        <div class="card-header">
+          <span class="card-title">Загальна психологія</span>
+          <span class="badge">Розділ</span>
+        </div>
+        <p class="card-desc">Базові поняття, психічні процеси та навчальні матеріали.</p>
+      </a>
+
+      <a class="card" href="./social-psychology/" data-search="соціальна психологія social psychology">
+        <div class="card-header">
+          <span class="card-title">Соціальна психологія</span>
+          <span class="badge">Скоро</span>
+        </div>
+        <p class="card-desc">Взаємодія в групах, соціальне пізнання та комунікація.</p>
+      </a>
+
+      <a class="card" href="./psychosomatics-chronic-pain/" data-search="психосоматика хронічного болю psychosomatics chronic pain">
+        <div class="card-header">
+          <span class="card-title">Психосоматика хронічного болю</span>
+          <span class="badge">Розділ</span>
+        </div>
+        <p class="card-desc">Психологічні аспекти болю, підходи до оцінки та супроводу.</p>
+      </a>
+
+      <a class="card" href="./psicodiagnostic/" data-search="психодіагностика тести методики psicodiagnostic">
+        <div class="card-header">
+          <span class="card-title">Психодіагностика</span>
+          <span class="badge">Розділ</span>
+        </div>
+        <p class="card-desc">Діагностичні методики, шкали та інтерпретація результатів.</p>
+      </a>
+
+      <a class="card" href="./pathfiz/" data-search="патофізіологія патфіз pathfiz">
+        <div class="card-header">
+          <span class="card-title">Патофізіологія</span>
+          <span class="badge">Розділ</span>
+        </div>
+        <p class="card-desc">Конспекти, схеми та матеріали з патологічної фізіології.</p>
+      </a>
+
+      <a class="card" href="./forensic-medicine-law/" data-search="судова медицина і право forensic medicine law">
+        <div class="card-header">
+          <span class="card-title">Судова медицина і право</span>
+          <span class="badge">Розділ</span>
+        </div>
+        <p class="card-desc">Правові основи, експертиза та навчальні матеріали.</p>
+      </a>
+
+      <a class="card" href="./useful-materials/" data-search="корисні матеріали бібліотека pdf посилання useful materials">
+        <div class="card-header">
+          <span class="card-title">Корисні матеріали</span>
+          <span class="badge">Скоро</span>
+        </div>
+        <p class="card-desc">Добірка корисних ресурсів, методичок і конспектів для студентів.</p>
+      </a>
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      За вашим запитом нічого не знайдено.
+    </div>
+  </main>
+
+  <footer>
+    DoctorPsy &copy; 2026 — Освітній портал для студентів
+  </footer>
+
+  <script>
+    const searchInput = document.getElementById('searchInput');
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const emptyState = document.getElementById('emptyState');
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const haystack = (card.textContent + ' ' + (card.dataset.search || '')).toLowerCase();
+        const match = haystack.includes(q);
+        card.style.display = match ? 'flex' : 'none';
+        if (match) visibleCount++;
+      });
+
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>
